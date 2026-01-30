@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Wash - Mobile Auto Spa | Services</title>
+    <meta name="description" content="Professional mobile car wash and detailing services available across Spain">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .service-card:hover { transform: translateY(-5px); transition: transform 0.3s ease; }
+        .btn-primary {
+            background-color: #1a56db; color: white; padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem; font-weight: 600; transition: all 0.3s ease;
+        }
+        .btn-primary:hover { background-color: #1e40af; transform: translateY(-2px); }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+
+<header class="sticky top-0 z-50 bg-white shadow-md">
+    <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                <i class="fas fa-car text-white text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold">Smart Wash</h1>
+                <p class="text-xs text-gray-500">Mobile Auto Spa</p>
+            </div>
+        </div>
+        <div class="hidden md:flex space-x-8">
+            <a href="index.html" class="hover:text-blue-600">Home</a>
+            <a href="services.html" class="text-blue-600 font-medium border-b-2 border-blue-600">Services</a>
+            <a href="pricing.html" class="hover:text-blue-600">Pricing</a>
+            <a href="about.html" class="hover:text-blue-600">About</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container mx-auto px-4 py-10">
+    <h1 class="text-4xl font-bold mb-4">Our Services in Spain</h1>
+    <p class="text-gray-600 mb-10">Professional mobile car care delivered to your location using modern equipment and trusted methods.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="bg-white rounded-xl shadow-md p-6 service-card">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-car text-blue-600 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold">Exterior Wash</h3>
+            </div>
+            <p class="text-gray-600 mb-4">Hand wash, wheels, tires, and exterior windows.</p>
+            <div class="flex justify-between items-center">
+                <span class="font-bold text-blue-600 text-xl">€25</span>
+                <button class="btn-primary">Book Now</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 service-card">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-vacuum text-green-600 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold">Interior Detailing</h3>
+            </div>
+            <p class="text-gray-600 mb-4">Vacuuming, dashboard care, seats, and interior glass.</p>
+            <div class="flex justify-between items-center">
+                <span class="font-bold text-blue-600 text-xl">€45</span>
+                <button class="btn-primary">Book Now</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 service-card">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-spray-can text-purple-600 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold">Full Valet</h3>
+            </div>
+            <p class="text-gray-600 mb-4">Complete interior and exterior deep clean.</p>
+            <div class="flex justify-between items-center">
+                <span class="font-bold text-blue-600 text-xl">€75</span>
+                <button class="btn-primary">Book Now</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 service-card">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-gem text-yellow-600 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold">Luxury Care</h3>
+            </div>
+            <p class="text-gray-600 mb-4">Premium treatment for high-end vehicles.</p>
+            <div class="flex justify-between items-center">
+                <span class="font-bold text-blue-600 text-xl">€120</span>
+                <button class="btn-primary">Book Now</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 service-card">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-truck text-red-600 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold">Fleet Services</h3>
+            </div>
+            <p class="text-gray-600 mb-4">Tailored solutions for business and company vehicles.</p>
+            <div class="flex justify-between items-center">
+                <span class="font-bold text-blue-600 text-xl">Custom</span>
+                <button class="btn-primary">Contact Us</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 service-card">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-cogs text-indigo-600 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold">Engine Bay Cleaning</h3>
+            </div>
+            <p class="text-gray-600 mb-4">Safe engine compartment cleaning using specialist products.</p>
+            <div class="flex justify-between items-center">
+                <span class="font-bold text-blue-600 text-xl">€35</span>
+                <button class="btn-primary">Book Now</button>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="bg-gray-900 text-white mt-16">
+    <div class="container mx-auto px-4 py-6 text-center">
+        <p class="text-gray-400">© 2023 Smart Wash – Spain</p>
+    </div>
+</footer>
+
+</body>
+</html>

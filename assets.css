@@ -1,0 +1,41 @@
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+.page-transition {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.hidden-page {
+    display: none;
+    opacity: 0;
+}
+
+.active-page {
+    display: block;
+    opacity: 1;
+}
+
+.active-nav {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #1a56db;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #1e40af;
+    transform: translateY(-2px);
+}

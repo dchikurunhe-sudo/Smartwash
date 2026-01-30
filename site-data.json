@@ -1,0 +1,84 @@
+﻿{
+  "site": {
+    "title": "SmartSite",
+    "tagline": "Build smarter websites",
+    "description": "SmartSite is a demo website for showcasing services, pricing, and contact info.",
+    "url": "https://example.com",
+    "language": "en-US",
+    "logo": "assets/logo.png",
+    "favicon": "assets/favicon.ico",
+    "themeColor": "#0d6efd",
+    "social": {
+      "twitter": "https://twitter.com/yourhandle",
+      "facebook": "",
+      "linkedin": ""
+    }
+  },
+  "navigation": [
+    { "title": "Home", "href": "index.html" },
+    { "title": "About", "href": "about.html" },
+    { "title": "Services", "href": "services.html" },
+    { "title": "Pricing", "href": "pricing.html" },
+    { "title": "Contact", "href": "contact.html" }
+  ],
+  "pages": {
+    "home": {
+      "title": "Home",
+      "hero": {
+        "title": "Welcome to SmartSite",
+        "subtitle": "Fast, modern sites for small businesses",
+        "ctaText": "Get started",
+        "ctaHref": "index.html"
+      }
+    },
+    "pricing": {
+      "title": "Pricing",
+      "currency": "USD",
+      "plans": [
+        {
+          "id": "basic",
+          "name": "Basic",
+          "price": 0,
+          "period": "month",
+          "features": ["1 site", "Basic support", "Shared hosting"],
+          "ctaText": "Sign up",
+          "ctaHref": "signup.html"
+        },
+        {
+          "id": "pro",
+          "name": "Pro",
+          "price": 29,
+          "period": "month",
+          "features": ["Up to 5 sites", "Priority support", "Custom domain"],
+          "ctaText": "Start free trial",
+          "ctaHref": "signup.html"
+        },
+        {
+          "id": "enterprise",
+          "name": "Enterprise",
+          "price": 99,
+          "period": "month",
+          "features": ["Unlimited sites", "Dedicated support", "SLA and onboarding"],
+          "ctaText": "Contact sales",
+          "ctaHref": "contact.html"
+        }
+      ]
+    }
+  },
+  "services": [
+    { "id": "web-dev", "title": "Web Development", "description": "Custom websites built to your specifications." },
+    { "id": "seo", "title": "SEO", "description": "Improve search rankings and organic traffic." },
+    { "id": "hosting", "title": "Hosting", "description": "Secure, managed hosting for your site." }
+  ],
+  "contact": {
+    "email": "info@example.com",
+    "phone": "+1-555-555-5555",
+    "address": "123 Example St, City, Country",
+    "formEndpoint": "/api/contact"
+  },
+  "meta": {
+    "analyticsId": "",
+    "seo": { "title": "", "description": "" }
+  },
+  "lastUpdated": "2026-01-30"
+}

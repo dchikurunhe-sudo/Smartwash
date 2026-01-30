@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Wash - Mobile Auto Spa | display</title>
+    <meta name="description" content="Interactive API demonstration for Smart Wash booking and management system">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: #1a56db;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1e40af;
+            transform: translateY(-2px);
+        }
+        
+        .api-endpoint {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .response-area {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            min-height: 200px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .method-get { background-color: #10b981; }
+        .method-post { background-color: #3b82f6; }
+        .method-put { background-color: #f59e0b; }
+        .method-delete { background-color: #ef4444; }
+        
+        .method-badge {
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-car text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Smart Wash</h1>
+                        <p class="text-xs text-gray-500">Mobile Auto Spa</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="services.html" class="text-gray-700 hover:text-blue-600 font-medium">Services</a>
+                    <a href="pricing.html" class="text-gray-700 hover:text-blue-600 font-medium">Pricing</a>
+                    <a href="api-demo.html" class="text-blue-600 font-medium border-b-2 border-blue-600 pb-1">display</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 font-medium">About</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-3 border-t pt-4">
+                <a href="index.html" class="block text-gray-700 hover:text-blue-600 font-medium py-2">Home</a>
+                <a href="services.html" class="block text-gray-700 hover:text-blue-600 font-medium py-2">Services</a>
+                <a href="pricing.html" class="block text-gray-700 hover:text-blue-600 font-medium py-2">Pricing</a>
+                <a href="api-demo.html" class="block text-blue-600 font-medium py-2">display</a>
+                <a href="about.html" class="block text-gray-700 hover:text-blue-600 font-medium py-2">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">Smart Wash display</h1>
+            <p class="text-lg text-gray-600 mb-10">Interactive demonstration of our REST API for booking management, service queries, and integration capabilities.</p>
+            
+            <!-- API Overview -->
+            <div class="bg-white p-8 rounded-xl shadow-md mb-12">
+                <h2 class="text-2xl font-bold mb-6">API Overview</h2>
+                <p class="text-gray-600 mb-6">Our API allows partners and developers to integrate with Smart Wash's booking system, service management, and customer data. Below are the available endpoints with interactive examples.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <i class="fas fa-book text-blue-600 text-2xl mb-4"></i>
+                        <h3 class="font-bold mb-2">Booking Management</h3>
+                        <p class="text-gray-600 text-sm">Create, read, update, and delete bookings</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-lg">
+                        <i class="fas fa-list text-green-600 text-2xl mb-4"></i>
+                        <h3 class="font-bold mb-2">Service Catalog</h3>
+                        <p class="text-gray-600 text-sm">Access service details and pricing in Euros</p>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-lg">
+                        <i class="fas fa-users text-purple-600 text-2xl mb-4"></i>
+                        <h3 class="font-bold mb-2">Customer Data</h3>
+                        <p class="text-gray-600 text-sm">Manage customer profiles and preferences</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Interactive API Demo -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Left Column - API Endpoints -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-6">Available Endpoints</h2>
+                    
+                    <!-- Endpoint 1 -->
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <span class="method-badge method-get">GET</span>
+                            <h3 class="font-bold">Get All Services</h3>
+                        </div>
+                        <div class="api-endpoint mb-3">
+                            GET /api/v1/services
+                        </div>
+                        <p class="text-gray-600 mb-3">Retrieve all available services with pricing in Euros.</p>
+                        <button onclick="callApi('getServices')" class="btn-primary text-sm">
+                            Test Endpoint
+                        </button>
+                    </div>
+                    
+                    <!-- Endpoint 2 -->
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <span class="method-badge method-post">POST</span>
+                            <h3 class="font-bold">Create Booking</h3>
+                        </div>
+                        <div class="api-endpoint mb-3">
+                            POST /api/v1/bookings
+                        </div>
+                        <p class="text-gray-600 mb-3">Create a new booking with customer and service details.</p>
+                        <button onclick="callApi('createBooking')" class="btn-primary text-sm">
+                            Test Endpoint
+                        </button>
+                    </div>
+                    
+                    <!-- Endpoint 3 -->
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <span class="method-badge method-get">GET</span>
+                            <h3 class="font-bold">Get Booking Status</h3>
+                        </div>
+                        <div class="api-endpoint mb-3">
+                            GET /api/v1/bookings/{id}
+                        </div>
+                        <p class="text-gray-600 mb-3">Retrieve status and details of a specific booking.</p>
+                        <div class="flex space-x-2 mb-3">
+                            <input type="text" id="booking-id" placeholder="Enter Booking ID" class="flex-grow p-2 border border-gray-300 rounded">
+                        </div>
+                        <button onclick="callApi('getBooking')" class="btn-primary text-sm">
+                            Test Endpoint
+                        </button>
+                    </div>
+                    
+                    <!-- Endpoint 4 -->
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <span class="method-badge method-get">GET</span>
+                            <h3 class="font-bold">Get Spanish Cities</h3>
+                        </div>
+                        <div class="api-endpoint mb-3">
+                            GET /api/v1/locations/spain
+                        </div>
+                        <p class="text-gray-600 mb-3">Retrieve all Spanish cities where Smart Wash operates.</p>
+                        <button onclick="callApi('getCities')" class="btn-primary text-sm">
+                            Test Endpoint
+                        </button>
+                    </div>
+                    
+                    <!-- Endpoint 5 -->
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <span class="method-badge method-put">PUT</span>
+                            <h3 class="font-bold">Update Booking</h3>
+                        </div>
+                        <div class="api-endpoint mb-3">
+                            PUT /api/v1/bookings/{id}
+                        </div>
+                        <p class="text-gray-600 mb-3">Update an existing booking with new details.</p>
+                        <button onclick="callApi('updateBooking')" class="btn-primary text-sm">
+                            Test Endpoint
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Column - API Response -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-6">API Response</h2>
+                    <div class="response-area" id="api-response">
+                        // API responses will appear here
+                        // Select an endpoint and click "Test Endpoint"
+                    </div>
+                    
+                    <!-- Request Details -->
+                    <div class="mt-6">
+                        <h3 class="font-bold mb-3">Request Details</h3>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="mb-2">
+                                <span class="font-medium">Status:</span>
+                                <span id="status-indicator" class="ml-2">Ready</span>
+                            </div>
+                            <div class="mb-2">
+                                <span class="font-medium">Response Time:</span>
+                                <span id="response-time" class="ml-2">-</span>
+                            </div>
+                            <div>
+                                <span class="font-medium">Endpoint Called:</span>
+                                <span id="endpoint-called" class="ml-2">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sample Request Body -->
+                    <div class="mt-6">
+                        <h3 class="font-bold mb-3">Sample Request Body</h3>
+                        <div class="api-endpoint">
+                            {
+  "customer": {
+    "name": "Juan García",
+    "email": "juan.garcia@example.com",
+    "phone": "+34 612 345 678"
+  },
+  "service": "premium_valet",
+  "vehicle": {
+    "type": "suv",
+    "make": "Audi",
+    "model": "Q5",
+    "year": 2021
+  },
+  "location": {
+    "city": "Madrid",
+    "address": "Calle Gran Vía 123",
+    "postalCode": "28013"
+  },
+  "schedule": {
+    "date": "2023-12-15",
+    "time": "14:00"
+  },
+  "payment": {
+    "amount": 75,
+    "currency": "EUR"
+  }
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- API Documentation -->
+            <div class="bg-white p-8 rounded-xl shadow-md mb-12">
+                <h2 class="text-2xl font-bold mb-6">API Documentation</h2>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Endpoint</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Auth Required</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="method-badge method-get">GET</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap font-mono text-sm">/api/v1/services</td>
+                                <td class="px-6 py-4">Get all available services</td>
+                                <td class="px-6 py-4">No</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="method-badge method-post">POST</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap font-mono text-sm">/api/v1/bookings</td>
+                                <td class="px-6 py-4">Create a new booking</td>
+                                <td class="px-6 py-4">Yes</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="method-badge method-get">GET</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap font-mono text-sm">/api/v1/bookings/{id}</td>
+                                <td class="px-6 py-4">Get booking details</td>
+                                <td class="px-6 py-4">Yes</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="method-badge method-put">PUT</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap font-mono text-sm">/api/v1/bookings/{id}</td>
+                                <td class="px-6 py-4">Update booking</td>
+                                <td class="px-6 py-4">Yes</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="method-badge method-delete">DELETE</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap font-mono text-sm">/api/v1/bookings/{id}</td>
+                                <td class="px-6 py-4">Cancel booking</td>
+                                <td class="px-6 py-4">Yes</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="method-badge method-get">GET</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap font-mono text-sm">/api/v1/locations/spain</td>
+                                <td class="px-6 py-4">Get Spanish service locations</td>
+                                <td class="px-6 py-4">No</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Integration Example -->
+            <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-8 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold mb-4">Integration Example</h2>
+                <p class="mb-6">Here's how you can integrate Smart Wash API into your application:</p>
+                
+                <div class="bg-blue-800 bg-opacity-50 p-6 rounded-lg mb-6">
+                    <h3 class="font-bold mb-3">JavaScript Fetch Example</h3>
+                    <div class="api-endpoint">
+// Get all services
+fetch('https://api.smartwash.es/v1/services')
+  .then(response => response.json())
+  .then(data => {
+    console.log('Available services:', data);
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+
+// Create a booking
+const bookingData = {
+  service: 'premium_valet',
+  vehicle: 'suv',
+  location: 'Madrid',
+  date: '2023-12-15',
+  time: '14:00'
+};
+
+fetch('https://api.smartwash.es/v1/bookings', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer YOUR_API_KEY'
+  },
+  body: JSON.stringify(bookingData)
+})
+  .then(response => response.json())
+  .then(data => {
+    console.log('Booking created:', data);
+  });
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <p class="mb-4">For production use, request API keys from our developer portal.</p>
+                    <button class="bg-white text-blue-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                        Request API Access
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-car text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold">Smart Wash</h2>
+                            <p class="text-sm text-gray-300">Mobile Auto Spa</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">Professional mobile car wash and detailing service bringing convenience and quality directly to you across Spain.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition">Home</a></li>
+                        <li><a href="services.html" class="text-gray-300 hover:text-white transition">Services</a></li>
+                        <li><a href="pricing.html" class="text-gray-300 hover:text-white transition">Pricing</a></li>
+                        <li><a href="api-demo.html" class="text-gray-300 hover:text-white transition">API Demo</a></li>
+                        <li><a href="about.html" class="text-gray-300 hover:text-white transition">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="services.html" class="text-gray-300 hover:text-white transition">Exterior Wash</a></li>
+                        <li><a href="services.html" class="text-gray-300 hover:text-white transition">Interior Detailing</a></li>
+                        <li><a href="services.html" class="text-gray-300 hover:text-white transition">Full Valet</a></li>
+                        <li><a href="services.html" class="text-gray-300 hover:text-white transition">Luxury Care</a></li>
+                        <li><a href="services.html" class="text-gray-300 hover:text-white transition">Fleet Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us in Spain</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400"></i>
+                            <span class="text-gray-300">Calle Gran Vía 123, Suite 100<br>Madrid, 28013 Spain</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-400"></i>
+                            <span class="text-gray-300">+34 91 123 45 67</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-400"></i>
+                            <span class="text-gray-300">info@smartwash.es</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400">© 2023 Smart Wash – Mobile Auto Spa España. All rights reserved. | Designed for University Presentation</p>
+                <p class="text-gray-500 text-sm mt-2">This is a demonstration website for academic purposes.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        // Mock API responses
+        const mockResponses = {
+            getServices: {
+                endpoint: "GET /api/v1/services",
+                response: {
+                    "status": "success",
+                    "data": [
+                        {
+                            "id": "ext_wash",
+                            "name": "Exterior Wash",
+                            "description": "Complete exterior cleaning including hand wash, wheel cleaning, tire dressing, and window washing.",
+                            "duration": 30,
+                            "price": 25,
+                            "currency": "EUR",
+                            "available": true
+                        },
+                        {
+                            "id": "int_detailing",
+                            "name": "Interior Detailing",
+                            "description": "Thorough interior cleaning including vacuuming, dashboard cleaning, leather conditioning, and window washing.",
+                            "duration": 60,
+                            "price": 45,
+                            "currency": "EUR",
+                            "available": true
+                        },
+                        {
+                            "id": "premium_valet",
+                            "name": "Premium Valet",
+                            "description": "Complete inside and outside cleaning with waxing, interior conditioning, and engine bay cleaning.",
+                            "duration": 90,
+                            "price": 75,
+                            "currency": "EUR",
+                            "available": true
+                        },
+                        {
+                            "id": "luxury_care",
+                            "name": "Luxury Care",
+                            "description": "Premium service for luxury vehicles with ceramic coating, leather treatment, and paint correction.",
+                            "duration": 120,
+                            "price": 120,
+                            "currency": "EUR",
+                            "available": true
+                        }
+                    ],
+                    "timestamp": new Date().toISOString()
+                }
+            },
+            
+            createBooking: {
+                endpoint: "POST /api/v1/bookings",
+                response: {
+                    "status": "success",
+                    "message": "Booking created successfully",
+                    "data": {
+                        "bookingId": "SW-" + Math.floor(Math.random() * 10000),
+                        "customer": {
+                            "name": "Juan García",
+                            "email": "juan.garcia@example.com"
+                        },
+                        "service": "premium_valet",
+                        "vehicle": "suv",
+                        "location": "Madrid",
+                        "schedule": {
+                            "date": "2023-12-15",
+                            "time": "14:00"
+                        },
+                        "total": 75,
+                        "currency": "EUR",
+                        "status": "confirmed",
+                        "createdAt": new Date().toISOString()
+                    },
+                    "timestamp": new Date().toISOString()
+                }
+            },
+            
+            getBooking: {
+                endpoint: "GET /api/v1/bookings/{id}",
+                response: function() {
+                    const bookingId = document.getElementById('booking-id').value || "SW-1234";
+                    return {
+                        "status": "success",
+                        "data": {
+                            "bookingId": bookingId,
+                            "customer": {
+                                "name": "María Rodríguez",
+                                "email": "maria.rodriguez@example.com",
+                                "phone": "+34 612 345 678"
+                            },
+                            "service": "exterior_wash",
+                            "vehicle": {
+                                "type": "sedan",
+                                "make": "Seat",
+                                "model": "Leon",
+                                "year": 2020
+                            },
+                            "location": {
+                                "city": "Barcelona",
+                                "address": "Avinguda Diagonal 456",
+                                "postalCode": "08008"
+                            },
+                            "schedule": {
+                                "date": "2023-12-10",
+                                "time": "10:00"
+                            },
+                            "status": "completed",
+                            "total": 25,
+                            "currency": "EUR",
+                            "assignedWasher": "Carlos M.",
+                            "notes": "Customer requested extra attention to wheels",
+                            "createdAt": "2023-12-01T14:30:00Z",
+                            "updatedAt": "2023-12-10T12:15:00Z"
+                        },
+                        "timestamp": new Date().toISOString()
+                    };
+                }
+            },
+            
+            getCities: {
+                endpoint: "GET /api/v1/locations/spain",
+                response: {
+                    "status": "success",
+                    "data": {
+                        "country": "Spain",
+                        "cities": [
+                            {
+                                "name": "Madrid",
+                                "code": "MAD",
+                                "status": "active",
+                                "operators": 15,
+                                "avgRating": 4.8
+                            },
+                            {
+                                "name": "Barcelona",
+                                "code": "BCN",
+                                "status": "active",
+                                "operators": 12,
+                                "avgRating": 4.7
+                            },
+                            {
+                                "name": "Valencia",
+                                "code": "VLC",
+                                "status": "active",
+                                "operators": 8,
+                                "avgRating": 4.6
+                            },
+                            {
+                                "name": "Seville",
+                                "code": "SVQ",
+                                "status": "coming_soon",
+                                "operators": 0,
+                                "avgRating": null
+                            },
+                            {
+                                "name": "Malaga",
+                                "code": "AGP",
+                                "status": "coming_soon",
+                                "operators": 0,
+                                "avgRating": null
+                            }
+                        ],
+                        "totalActiveCities": 3,
+                        "totalComingSoon": 2
+                    },
+                    "timestamp": new Date().toISOString()
+                }
+            },
+            
+            updateBooking: {
+                endpoint: "PUT /api/v1/bookings/{id}",
+                response: {
+                    "status": "success",
+                    "message": "Booking updated successfully",
+                    "data": {
+                        "bookingId": "SW-5678",
+                        "updates": {
+                            "schedule": {
+                                "date": "2023-12-20",
+                                "time": "15:30"
+                            },
+                            "service": "luxury_care",
+                            "notes": "Changed to luxury service package"
+                        },
+                        "newTotal": 120,
+                        "currency": "EUR",
+                        "status": "rescheduled",
+                        "updatedAt": new Date().toISOString()
+                    },
+                    "timestamp": new Date().toISOString()
+                }
+            }
+        };
+        
+        // API call function
+        function callApi(apiName) {
+            const responseArea = document.getElementById('api-response');
+            const statusIndicator = document.getElementById('status-indicator');
+            const responseTime = document.getElementById('response-time');
+            const endpointCalled = document.getElementById('endpoint-called');
+            
+            // Show loading state
+            responseArea.textContent = "Loading...";
+            statusIndicator.textContent = "Processing";
+            statusIndicator.className = "text-yellow-600";
+            
+            // Get the mock response
+            const mockData = mockResponses[apiName];
+            const response = typeof mockData.response === 'function' ? mockData.response() : mockData.response;
+            
+            // Simulate API delay
+            setTimeout(() => {
+                // Update response area with formatted JSON
+                responseArea.textContent = JSON.stringify(response, null, 2);
+                
+                // Update status indicators
+                statusIndicator.textContent = "Success";
+                statusIndicator.className = "text-green-600";
+                responseTime.textContent = Math.floor(Math.random() * 200 + 50) + "ms";
+                endpointCalled.textContent = mockData.endpoint;
+                
+                console.log(`API called: ${apiName}`, response);
+            }, 800);
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Smart Wash Spain - API Demo page loaded');
+        });
+    </script>
+</body>
+</html>
