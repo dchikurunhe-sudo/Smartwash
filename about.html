@@ -21,12 +21,34 @@
             border-radius: 0.5rem;
             font-weight: 600;
             transition: all 0.3s ease;
+            display:inline-block;
         }
         
         .btn-primary:hover {
             background-color: #1e40af;
             transform: translateY(-2px);
         }
+        @media (max-width:640px) { .btn-primary { display:block; width:100%; padding:0.75rem 1rem; text-align:center; } }
+        /* disabled/pressed states for navigation */
+        .btn[disabled] { opacity: 0.7; pointer-events: none; }
+        .btn.animate-press { transform: translateY(1px); opacity: 0.95; }
+        /* Button base for consistent behavior across pages */
+        .btn, .btn-primary, .btn-secondary, button {
+            transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+        .btn:focus-visible, .btn-primary:focus-visible, .btn-secondary:focus-visible, button:focus-visible, a:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+        }
+        .btn:active, .btn-primary:active, .btn-secondary:active, button:active {
+            transform: translateY(1px);
+        }
+        .btn-secondary {
+            background: #ffffff; color: #1d4ed8; border: 1px solid #e6e9ef; padding: 0.6rem 1rem;
+        }
+        @media (max-width:640px) { .btn, .btn-primary, .btn-secondary { display:block; width:100%; text-align:center; } }
         
         .team-card:hover {
             transform: translateY(-5px);
@@ -88,11 +110,17 @@
                     <a href="api-demo.html" class="text-gray-700 hover:text-blue-600 font-medium">display</a>
                     <a href="about.html" class="text-blue-600 font-medium border-b-2 border-blue-600 pb-1">About</a>
                 </div>
-                
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-button" class="md:hidden text-gray-700">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
+                <div class="flex items-center space-x-3">
+                    <button id="cart-button" class="relative text-gray-700" aria-label="Open cart">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-3 bg-red-500 text-white rounded-full text-xs px-2 py-0.5">0</span>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
             </div>
             
             <!-- Mobile Navigation -->
@@ -101,8 +129,7 @@
                 <a href="services.html" class="block text-gray-700 hover:text-blue-600 font-medium py-2">Services</a>
                 <a href="pricing.html" class="block text-gray-700 hover:text-blue-600 font-medium py-2">Pricing</a>
                 <a href="api-demo.html" class="block text-gray-700 hover:text-blue-600 font-medium py-2">display</a>
-                <a href="about.html" class="block text-blue-600 font-medium py-2">About</a>
-            </div>
+                <a href="about.html" class="block text-blue-600 font-medium py-2">About</a>                <a href="#" id="mobile-cart-link" class="block text-gray-700 py-2">Cart (<span id="cart-count-mobile">0</span>)</a>            </div>
         </nav>
     </header>
 
@@ -399,7 +426,7 @@
                                 <textarea rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent" placeholder="Your message..."></textarea>
                             </div>
                             
-                            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition">
+                            <button type="submit" class="btn btn-primary w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition" data-href="thank-you.html">
                                 Send Message
                             </button>
                         </form>
@@ -553,5 +580,87 @@
             console.log('Smart Wash Spain - About page loaded');
         });
     </script>
+
+<script>
+  (function() {
+    function navigateBtnHandler(e) {
+      const btn = e.target.closest('button[data-href], a[data-href]');
+      if (!btn) return;
+      const href = btn.getAttribute('data-href');
+      if (!href) return;
+      // For form submit button, allow form to submit normally; after successful submit listener could redirect.
+      if (btn.type === 'submit' && btn.form) {
+        // attach a one-time listener that navigates after a short delay (form action should handle actual submission)
+        setTimeout(() => { window.location.href = href; }, 400);
+        return;
+      }
+      btn.disabled = true;
+      btn.classList.add('animate-press');
+      setTimeout(() => { window.location.href = href; }, 140);
+    }
+    document.addEventListener('click', navigateBtnHandler);
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && document.activeElement && document.activeElement.matches('button[data-href]')) {
+        document.activeElement.click();
+      }
+    });
+  })();
+</script>
+
+<!-- Cart modal & Checkout -->
+<div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+    <div class="flex justify-between items-center">
+      <h3 class="text-lg font-bold">Your Cart</h3>
+      <button id="close-cart" class="btn btn-secondary">Close</button>
+    </div>
+    <div id="cart-items" class="mt-4 space-y-3"></div>
+    <div class="mt-4 flex justify-between items-center">
+      <div class="text-lg font-bold">Total: <span id="cart-total">€0</span></div>
+      <div>
+        <button id="checkout-btn" class="btn btn-primary">Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+    <h3 class="text-lg font-bold">Checkout</h3>
+    <form id="checkout-form" class="mt-4 space-y-3">
+      <input name="name" required placeholder="Full name" class="w-full px-3 py-2 border rounded" />
+      <input name="email" type="email" required placeholder="Email" class="w-full px-3 py-2 border rounded" />
+      <input name="card" placeholder="Card number (demo)" class="w-full px-3 py-2 border rounded" />
+      <div class="flex justify-end items-center gap-2">
+        <button type="button" id="pay-btn" class="btn btn-primary">Pay</button>
+        <button type="button" id="cancel-checkout" class="btn btn-secondary">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'sw_cart';
+  function getCart() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; } }
+  function saveCart(cart){ localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); }
+  function updateCartCount(){ const count = getCart().reduce((s,i)=>s+i.qty,0); const el=document.getElementById('cart-count'); const elm=document.getElementById('cart-count-mobile'); if(el) el.textContent=count; if(elm) elm.textContent=count; }
+  function formatPrice(v){ return '€' + (Number(v)||0); }
+  function renderCart(){ const container = document.getElementById('cart-items'); const totalEl = document.getElementById('cart-total'); if(!container) return; const cart=getCart(); container.innerHTML=''; if(cart.length===0){ container.innerHTML='<p class="text-gray-600">Your cart is empty.</p>'; totalEl.textContent='€0'; return; } let total=0; cart.forEach(item=>{ total += item.price*item.qty; const row = document.createElement('div'); row.className='flex justify-between items-center gap-2'; row.innerHTML=`<div><div class="font-medium">${item.title}</div><div class="text-sm text-gray-500">${formatPrice(item.price)} x ${item.qty}</div></div><div class="flex items-center gap-2"><button class="btn btn-secondary btn-decrease" data-id="${item.id}">-</button><div class="px-2">${item.qty}</div><button class="btn btn-secondary btn-increase" data-id="${item.id}">+</button><button class="btn btn-secondary btn-remove ml-2" data-id="${item.id}">Remove</button></div>`; container.appendChild(row); }); totalEl.textContent = formatPrice(total); attachCartHandlers(); }
+  function attachCartHandlers(){ document.querySelectorAll('.btn-increase').forEach(b=>b.onclick=()=>{ changeQty(b.dataset.id,1); }); document.querySelectorAll('.btn-decrease').forEach(b=>b.onclick=()=>{ changeQty(b.dataset.id,-1); }); document.querySelectorAll('.btn-remove').forEach(b=>b.onclick=()=>{ removeItem(b.dataset.id); }); }
+  function changeQty(id,delta){ const cart=getCart(); const idx=cart.findIndex(i=>i.id===id); if(idx===-1) return; cart[idx].qty=Math.max(0, cart[idx].qty+delta); if(cart[idx].qty===0) cart.splice(idx,1); saveCart(cart); renderCart(); updateCartCount(); }
+  function removeItem(id){ const cart=getCart().filter(i=>i.id!==id); saveCart(cart); renderCart(); updateCartCount(); }
+  function addToCart(item){ const cart=getCart(); const idx=cart.findIndex(i=>i.id===item.id); if(idx===-1) cart.push({...item, qty:1}); else cart[idx].qty += 1; saveCart(cart); updateCartCount(); showTempMessage('Added to cart'); }
+  function showTempMessage(text){ const el=document.createElement('div'); el.className='fixed bottom-6 right-6 bg-green-600 text-white px-4 py-2 rounded shadow'; el.textContent=text; document.body.appendChild(el); setTimeout(()=>{ el.classList.add('opacity-0'); setTimeout(()=>el.remove(),300); },1500); }
+  function openCart(){ document.getElementById('cart-modal').classList.remove('hidden'); document.getElementById('cart-modal').classList.add('flex'); renderCart(); }
+  function closeCart(){ document.getElementById('cart-modal').classList.add('hidden'); document.getElementById('cart-modal').classList.remove('flex'); }
+  function openCheckout(){ document.getElementById('checkout-modal').classList.remove('hidden'); document.getElementById('checkout-modal').classList.add('flex'); }
+  function closeCheckout(){ document.getElementById('checkout-modal').classList.add('hidden'); document.getElementById('checkout-modal').classList.remove('flex'); }
+  document.addEventListener('click', function(e){ if(e.target.closest('#cart-button')||e.target.closest('#mobile-cart-link')){ openCart(); } if(e.target.closest('#close-cart')){ closeCart(); } if(e.target.closest('#checkout-btn')){ closeCart(); openCheckout(); } if(e.target.closest('#cancel-checkout')){ closeCheckout(); } if(e.target.closest('.add-to-cart')){ const b = e.target.closest('.add-to-cart'); const item={ id: b.dataset.id, title: b.dataset.title, price: Number(b.dataset.price)||0 }; addToCart(item); } if(e.target.closest('#pay-btn')){ const payBtn = document.getElementById('pay-btn'); payBtn.disabled=true; payBtn.textContent='Processing...'; setTimeout(()=>{ payBtn.textContent='Paid'; showTempMessage('Payment successful'); localStorage.removeItem(STORAGE_KEY); updateCartCount(); closeCheckout(); },1200); } });
+  updateCartCount();
+  renderCart();
+  document.querySelectorAll('.add-to-cart').forEach(b=>{ b.setAttribute('aria-pressed','false'); });
+})();
+</script>
 </body>
 </html>
