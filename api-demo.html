@@ -43,6 +43,7 @@
     }
     @media (max-width:640px) { .btn, .btn-primary, .btn-secondary { display:block; width:100%; text-align:center; } }
   </style>
+  <script src="main.js" defer></script>
 </head>
 <body class="min-h-screen bg-gray-50">
 
@@ -69,30 +70,40 @@
                 <a href="about.html" class="text-gray-700 hover:text-blue-600 font-medium">About</a>
             </div>
 
-            <button id="mobile-menu-button" class="md:hidden text-gray-700">
-                <i class="fas fa-bars text-xl"></i>
-            </button>
+            <div class="flex items-center space-x-3">
+                <button id="cart-button" class="relative text-gray-700" aria-label="Open cart">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-3 bg-red-500 text-white rounded-full text-xs px-2 py-0.5">0</span>
+                </button>
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
         </div>
 
         <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-3 border-t pt-4">
             <a href="index.html" class="block text-gray-700 py-2">Home</a>
             <a href="services.html" class="block text-gray-700 py-2">Services</a>
             <a href="pricing.html" class="block text-gray-700 py-2">Pricing</a>
-            <a href="api-demo.html" class="block text-gray-700 py-2">Display</a>
+            <a href="api-demo.html" class="block text-blue-600 font-medium py-2">Display</a>
             <a href="about.html" class="block text-gray-700 py-2">About</a>
+            <a href="#" id="mobile-cart-link" class="block text-gray-700 py-2">Cart (<span id="cart-count-mobile">0</span>)</a>
         </div>
     </nav>
 </header>
 
+<!-- MAIN -->
 <main class="container mx-auto px-4 py-8">
-  <div class="card">
-    <h1>API Tester</h1>
-    <p class="small">Search and send reaction GIFs — enter a search term and click <strong>Search</strong>.</p>
-
-    <div class="gif-search">
-      <form id="giphy-form" class="mt-2 flex flex-col sm:flex-row gap-2 sm:gap-8 items-center">
-        <input name="search-term" type="text" placeholder="Search reactions (e.g., clap, wow)" class="flex-1 px-3 py-2 border border-gray-200 rounded-md" required>
-        <button class="btn w-full sm:w-auto" type="submit">Search</button>
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-3xl font-bold mb-4">Smart Wash Display</h1>
+      
+      <!-- Giphy search form -->
+      <form id="giphy-form" class="mb-6">
+        <label for="search-term" class="block font-semibold mb-2">Search GIFs:</label>
+        <div class="flex gap-2">
+          <input id="search-term" name="search-term" type="text" placeholder="Enter search term..." required class="flex-1">
+          <button class="btn w-full sm:w-auto" type="submit">Search</button>
+        </div>
       </form>
 
       <!-- feedback message shown when a user selects a GIF -->
@@ -111,112 +122,9 @@
     </div>
 </footer>
 
-<script>
-    document.getElementById('mobile-menu-button')
-        .addEventListener('click', () =>
-            document.getElementById('mobile-menu').classList.toggle('hidden')
-        );
 
-    // Highlight the active nav link based on the current path
-    (function setActiveNav() {
-      try {
-        const links = document.querySelectorAll('header nav a[href]');
-        const current = location.pathname.split('/').pop() || 'index.html';
-        links.forEach(a => {
-          const href = a.getAttribute('href');
-          if (href === current) {
-            a.classList.remove('text-gray-700');
-            a.classList.add('text-blue-600','font-medium','border-b-2','border-blue-600','pb-1');
-          } else {
-            a.classList.remove('text-blue-600','font-medium','border-b-2','border-blue-600','pb-1');
-            a.classList.add('text-gray-700','hover:text-blue-600','font-medium');
-          }
-        });
 
-        // also update mobile menu items
-        const mobileLinks = document.querySelectorAll('#mobile-menu a[href]');
-        mobileLinks.forEach(a => {
-          if (a.getAttribute('href') === current) a.classList.add('text-blue-600');
-          else a.classList.remove('text-blue-600');
-        });
-      } catch (e) { console.error(e); }
-    })();
-</script>
 
-  <script>
-    const form = document.getElementById('giphy-form');
-    const giphyContainer = document.getElementById('giphy-container');
-    const API_KEY = "8cZOijzXNDVghh9wLWstS2GeXKXoc2i2";
-
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      console.log('Giphy form submitted');
-      const searchTerm = document.querySelector('input[name="search-term"]').value;
-
-      const url = `https://api.giphy.com/v1/gifs/search?api_key=${API_KEY}&q=${encodeURIComponent(searchTerm)}&limit=6`;
-
-      try {
-        const response = await fetch(url);
-        const data = await response.json();
-        console.log(data);
-
-        if (data.data.length > 0) {
-            displayGifs(data.data);
-        } else {
-            giphyContainer.innerHTML = `<p>No GIFs found. Please try a different search.</p>`;
-        }
-      } catch (error) {
-        console.error("Error fetching GIFs:", error);
-        giphyContainer.innerHTML = `<p>Error fetching GIFs. Check console for details.</p>`;
-      }
-    });
-
-    function displayGifs(gifs) {
-        giphyContainer.innerHTML = "";
-
-        gifs.forEach(gif => {
-            const card = document.createElement('div');
-            card.className = "giphy-card";
-            card.tabIndex = 0;
-            card.setAttribute('role', 'button');
-            card.setAttribute('aria-label', gif.title || 'GIF');
-
-            card.innerHTML = `
-                <img src="${gif.images.fixed_height.url}" alt="${gif.title}">
-                <h3>${gif.title}</h3>
-            `;
-
-            // on select, show a confirmation message
-            card.addEventListener('click', () => {
-                showFeedbackMessage('Feedback received successful');
-            });
-            card.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    showFeedbackMessage('Feedback received successful');
-                }
-            });
-
-            giphyContainer.appendChild(card);
-        });
-    }
-
-    function showFeedbackMessage(text) {
-        const el = document.getElementById('feedback-msg');
-        if (!el) return;
-        el.textContent = text;
-        el.classList.remove('hidden');
-        // use opacity for a simple fade-in/out effect
-        requestAnimationFrame(() => { el.style.opacity = '1'; });
-
-        // clear any previous timeout
-        if (window._feedbackTimeout) clearTimeout(window._feedbackTimeout);
-        window._feedbackTimeout = setTimeout(() => {
-            el.style.opacity = '0';
-            setTimeout(() => el.classList.add('hidden'), 350);
-        }, 2500);
-    }
-  </script>
 
 <!-- Cart modal & checkout -->
 <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
@@ -248,30 +156,6 @@
       </div>
     </form>
   </div>
-</div>
 
-<script>
-(function () {
-  const STORAGE_KEY = 'sw_cart';
-  function getCart() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; } }
-  function saveCart(cart){ localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); }
-  function updateCartCount(){ const count = getCart().reduce((s,i)=>s+i.qty,0); const el=document.getElementById('cart-count'); const elm=document.getElementById('cart-count-mobile'); if(el) el.textContent=count; if(elm) elm.textContent=count; }
-  function formatPrice(v){ return '€' + (Number(v)||0); }
-  function renderCart(){ const container = document.getElementById('cart-items'); const totalEl = document.getElementById('cart-total'); if(!container) return; const cart=getCart(); container.innerHTML=''; if(cart.length===0){ container.innerHTML='<p class="text-gray-600">Your cart is empty.</p>'; totalEl.textContent='€0'; return; } let total=0; cart.forEach(item=>{ total += item.price*item.qty; const row = document.createElement('div'); row.className='flex justify-between items-center gap-2'; row.innerHTML=`<div><div class="font-medium">${item.title}</div><div class="text-sm text-gray-500">${formatPrice(item.price)} x ${item.qty}</div></div><div class="flex items-center gap-2"><button class="btn btn-secondary btn-decrease" data-id="${item.id}">-</button><div class="px-2">${item.qty}</div><button class="btn btn-secondary btn-increase" data-id="${item.id}">+</button><button class="btn btn-secondary btn-remove ml-2" data-id="${item.id}">Remove</button></div>`; container.appendChild(row); }); totalEl.textContent = formatPrice(total); attachCartHandlers(); }
-  function attachCartHandlers(){ document.querySelectorAll('.btn-increase').forEach(b=>b.onclick=()=>{ changeQty(b.dataset.id,1); }); document.querySelectorAll('.btn-decrease').forEach(b=>b.onclick=()=>{ changeQty(b.dataset.id,-1); }); document.querySelectorAll('.btn-remove').forEach(b=>b.onclick=()=>{ removeItem(b.dataset.id); }); }
-  function changeQty(id,delta){ const cart=getCart(); const idx=cart.findIndex(i=>i.id===id); if(idx===-1) return; cart[idx].qty=Math.max(0, cart[idx].qty+delta); if(cart[idx].qty===0) cart.splice(idx,1); saveCart(cart); renderCart(); updateCartCount(); }
-  function removeItem(id){ const cart=getCart().filter(i=>i.id!==id); saveCart(cart); renderCart(); updateCartCount(); }
-  function addToCart(item){ const cart=getCart(); const idx=cart.findIndex(i=>i.id===item.id); if(idx===-1) cart.push({...item, qty:1}); else cart[idx].qty += 1; saveCart(cart); updateCartCount(); showTempMessage('Added to cart'); }
-  function showTempMessage(text){ const el=document.createElement('div'); el.className='fixed bottom-6 right-6 bg-green-600 text-white px-4 py-2 rounded shadow'; el.textContent=text; document.body.appendChild(el); setTimeout(()=>{ el.classList.add('opacity-0'); setTimeout(()=>el.remove(),300); },1500); }
-  function openCart(){ document.getElementById('cart-modal').classList.remove('hidden'); document.getElementById('cart-modal').classList.add('flex'); renderCart(); }
-  function closeCart(){ document.getElementById('cart-modal').classList.add('hidden'); document.getElementById('cart-modal').classList.remove('flex'); }
-  function openCheckout(){ document.getElementById('checkout-modal').classList.remove('hidden'); document.getElementById('checkout-modal').classList.add('flex'); }
-  function closeCheckout(){ document.getElementById('checkout-modal').classList.add('hidden'); document.getElementById('checkout-modal').classList.remove('flex'); }
-  document.addEventListener('click', function(e){ if(e.target.closest('#cart-button')||e.target.closest('#mobile-cart-link')){ openCart(); } if(e.target.closest('#close-cart')){ closeCart(); } if(e.target.closest('#checkout-btn')){ closeCart(); openCheckout(); } if(e.target.closest('#cancel-checkout')){ closeCheckout(); } if(e.target.closest('.add-to-cart')){ const b = e.target.closest('.add-to-cart'); const item={ id: b.dataset.id, title: b.dataset.title, price: Number(b.dataset.price)||0 }; addToCart(item); } if(e.target.closest('#pay-btn')){ const payBtn = document.getElementById('pay-btn'); payBtn.disabled=true; payBtn.textContent='Processing...'; setTimeout(()=>{ payBtn.textContent='Paid'; showTempMessage('Payment successful'); localStorage.removeItem(STORAGE_KEY); updateCartCount(); closeCheckout(); },1200); } });
-  updateCartCount();
-  renderCart();
-  document.querySelectorAll('.add-to-cart').forEach(b=>{ b.setAttribute('aria-pressed','false'); });
-})();
-</script>
 </body>
 </html>

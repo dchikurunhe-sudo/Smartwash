@@ -53,6 +53,7 @@
         }
         @media (max-width:640px) { .btn, .btn-primary, .btn-secondary { display:block; width:100%; text-align:center; } }
     </style>
+    <script src="main.js" defer></script>
 </head>
 
 <body class="min-h-screen bg-gray-50">
@@ -210,13 +211,6 @@
     </div>
 </footer>
 
-<script>
-    document.getElementById('mobile-menu-button')
-        .addEventListener('click', () =>
-            document.getElementById('mobile-menu').classList.toggle('hidden')
-        );
-</script>
-
 <!-- Cart modal -->
 <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
   <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
@@ -248,44 +242,6 @@
       </div>
     </form>
   </div>
-</div>
 
-<script>
-(function () {
-  const STORAGE_KEY = 'sw_cart';
-
-  function getCart() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; } }
-  function saveCart(cart){ localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); }
-
-  function updateCartCount(){ const count = getCart().reduce((s,i)=>s+i.qty,0); const el=document.getElementById('cart-count'); const elm=document.getElementById('cart-count-mobile'); if(el) el.textContent=count; if(elm) elm.textContent=count; }
-
-  function formatPrice(v){ return '€' + (Number(v)||0); }
-
-  function renderCart(){ const container = document.getElementById('cart-items'); const totalEl = document.getElementById('cart-total'); if(!container) return; const cart=getCart(); container.innerHTML=''; if(cart.length===0){ container.innerHTML='<p class="text-gray-600">Your cart is empty.</p>'; totalEl.textContent='€0'; return; } let total=0; cart.forEach(item=>{ total += item.price*item.qty; const row = document.createElement('div'); row.className='flex justify-between items-center gap-2'; row.innerHTML=`<div><div class="font-medium">${item.title}</div><div class="text-sm text-gray-500">${formatPrice(item.price)} x ${item.qty}</div></div><div class="flex items-center gap-2"><button class="btn btn-secondary btn-decrease" data-id="${item.id}">-</button><div class="px-2">${item.qty}</div><button class="btn btn-secondary btn-increase" data-id="${item.id}">+</button><button class="btn btn-secondary btn-remove ml-2" data-id="${item.id}">Remove</button></div>`; container.appendChild(row); }); totalEl.textContent = formatPrice(total); attachCartHandlers(); }
-
-  function attachCartHandlers(){ document.querySelectorAll('.btn-increase').forEach(b=>b.onclick=()=>{ changeQty(b.dataset.id,1); }); document.querySelectorAll('.btn-decrease').forEach(b=>b.onclick=()=>{ changeQty(b.dataset.id,-1); }); document.querySelectorAll('.btn-remove').forEach(b=>b.onclick=()=>{ removeItem(b.dataset.id); }); }
-
-  function changeQty(id,delta){ const cart=getCart(); const idx=cart.findIndex(i=>i.id===id); if(idx===-1) return; cart[idx].qty=Math.max(0, cart[idx].qty+delta); if(cart[idx].qty===0) cart.splice(idx,1); saveCart(cart); renderCart(); updateCartCount(); }
-
-  function removeItem(id){ const cart=getCart().filter(i=>i.id!==id); saveCart(cart); renderCart(); updateCartCount(); }
-
-  function addToCart(item){ const cart=getCart(); const idx=cart.findIndex(i=>i.id===item.id); if(idx===-1) cart.push({...item, qty:1}); else cart[idx].qty += 1; saveCart(cart); updateCartCount(); showTempMessage('Added to cart'); }
-
-  function showTempMessage(text){ const el=document.createElement('div'); el.className='fixed bottom-6 right-6 bg-green-600 text-white px-4 py-2 rounded shadow'; el.textContent=text; document.body.appendChild(el); setTimeout(()=>{ el.classList.add('opacity-0'); setTimeout(()=>el.remove(),300); },1500); }
-
-  function openCart(){ document.getElementById('cart-modal').classList.remove('hidden'); document.getElementById('cart-modal').classList.add('flex'); renderCart(); }
-  function closeCart(){ document.getElementById('cart-modal').classList.add('hidden'); document.getElementById('cart-modal').classList.remove('flex'); }
-
-  function openCheckout(){ document.getElementById('checkout-modal').classList.remove('hidden'); document.getElementById('checkout-modal').classList.add('flex'); }
-  function closeCheckout(){ document.getElementById('checkout-modal').classList.add('hidden'); document.getElementById('checkout-modal').classList.remove('flex'); }
-
-  document.addEventListener('click', function(e){ if(e.target.closest('#cart-button')||e.target.closest('#mobile-cart-link')){ openCart(); } if(e.target.closest('#close-cart')){ closeCart(); } if(e.target.closest('#checkout-btn')){ closeCart(); openCheckout(); } if(e.target.closest('#cancel-checkout')){ closeCheckout(); } if(e.target.closest('.add-to-cart')){ const b = e.target.closest('.add-to-cart'); const item={ id: b.dataset.id, title: b.dataset.title, price: Number(b.dataset.price)||0 }; addToCart(item); } if(e.target.closest('#pay-btn')){ const payBtn = document.getElementById('pay-btn'); payBtn.disabled=true; payBtn.textContent='Processing...'; setTimeout(()=>{ payBtn.textContent='Paid'; showTempMessage('Payment successful'); localStorage.removeItem(STORAGE_KEY); updateCartCount(); closeCheckout(); },1200); } });
-
-  // initialize
-  updateCartCount();
-  renderCart();
-  document.querySelectorAll('.add-to-cart').forEach(b=>{ b.setAttribute('aria-pressed','false'); });
-})();
-</script>
 </body>
 </html>
